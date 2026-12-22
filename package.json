@@ -1,0 +1,17 @@
+{
+  "name": "wordpress-roofing-leads",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node start.mjs",
+    "test": "node tests/e2e.mjs",
+    "art": "node tools/make-art.mjs"
+  },
+  "type": "commonjs",
+  "devDependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/source-sans-3": "^5.3.2",
+    "@wp-playground/cli": "^3.1.72",
+    "playwright": "^1.66.1"
+  },
+  "private": true
+}
