@@ -1,0 +1,11 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "steps": [
+    { "step": "setSiteOptions", "options": { "blogname": "Larkspur & Slate Roofing & Remodeling", "blogdescription": "Demo site. The business is made up.", "timezone_string": "America/Boise", "default_comment_status": "closed", "default_ping_status": "closed" } },
+    { "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; global $wp_rewrite; $wp_rewrite->set_permalink_structure('/%postname%/'); foreach (array('sample-page' => 'page', 'hello-world' => 'post') as $slug => $type) { $p = get_page_by_path($slug, OBJECT, $type); if ($p) { wp_delete_post($p->ID, true); } }" },
+    { "step": "activatePlugin", "pluginPath": "lsr-leads/lsr-leads.php" },
+    { "step": "activatePlugin", "pluginPath": "lsr-sitecare/lsr-sitecare.php" },
+    { "step": "activateTheme", "themeFolderName": "larkspur-slate" },
+    { "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; flush_rewrite_rules();" }
+  ]
+}
